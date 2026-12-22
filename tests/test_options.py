@@ -1279,6 +1279,15 @@ def test_missing_envvar(runner):
     assert "Error: Missing option '--foo'." in result.output
 
 
+def test_missing_envvar_auto_prefix(runner):
+    """The error hint names the envvar derived from ``auto_envvar_prefix``."""
+    option = click.Option(["--foo"], show_envvar=True, required=True)
+    cli = click.Command("cli", params=[option])
+    result = runner.invoke(cli, [], auto_envvar_prefix="TEST")
+    assert result.exit_code == 2
+    assert "Error: Missing option '--foo' (env var: 'TEST_FOO')." in result.output
+
+
 @pytest.mark.parametrize(
     ("envvar", "expected"),
     [

@@ -24,6 +24,10 @@ Unreleased
   argument raises a `TypeError` when parsing, since its default could never be
   used. Use an option instead. {pr}`3924`
 
+- With `show_envvar=True`, a missing option's error hint shows the environment
+  variable derived from `auto_envvar_prefix`, matching the help output.
+  {issue}`3914`
+
 - Drop support for Python 3.10. {pr}`3920` {pr}`3921`
 
 - Remove deprecated classes and functions: {pr}`3929`
